@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<launch>
+  <arg name="robot_ip" default="172.16.0.2" />
+  <arg name="load_gripper" default="true" />
+  <arg name="robot" default="panda" />
+  <arg name="arm_id" default="panda" />
+
+  <include file="$(find franka_control)/launch/franka_control.launch">
+    <arg name="robot_ip" value="$(arg robot_ip)" />
+    <arg name="load_gripper" value="$(arg load_gripper)" />
+    <arg name="robot" value="$(arg robot)" />
+    <arg name="arm_id" value="$(arg arm_id)" />
+  </include>
+
+  <rosparam file="$(find franka_example_controllers)/config/joint_topic_impedance_controller.yaml" command="load" />
+
+  <!-- Load and start joint position impedance controller -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
+        args="joint_position_impedance_controller" />
+
+</launch>

@@ -1,0 +1,16 @@
+# Joint Position Impedance Controller configuration
+joint_position_impedance_controller:
+  type: franka_example_controllers/JointPositionImpedanceController
+  arm_id: panda
+  joint_names:
+    - panda_joint1
+    - panda_joint2
+    - panda_joint3
+    - panda_joint4
+    - panda_joint5
+    - panda_joint6
+    - panda_joint7
+  k_gains: [200.0, 200.0, 200.0, 200.0, 80.0, 50.0, 20.0] #[600.0, 600.0, 600.0, 600.0, 250.0, 150.0, 50.0]
+  d_gains: [50.0, 50.0, 50.0, 50.0, 30.0, 25.0, 15.0]
+  coriolis_factor: 1.0
+  publish_rate: 30.0
